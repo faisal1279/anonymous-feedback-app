@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <link rel="stylesheet" th:href="@{/css/footer.css}">
+    <link rel="stylesheet" th:href="@{/css/home-page.css}">
+
+    <title>Home Page</title>
+</head>
+<body>
+                        <!--Navbar-->
+    <div th:replace="fragments/navbar.html :: navbar"></div>
+                        <!--Main Container-->
+    <div class="container main-container">
+        <!--   Search Section   -->
+        <form th:action="@{/search}" method="get" id="search-form">
+            <label for="search-box" class="hidden"></label>
+            <input type="text" name="searchQuery" id="search-box" placeholder="Search By Teacher Name" th:value="${searchQuery}"  required/>
+            <button type="submit">Search</button>
+        </form>
+
+        <!--Post Section-->
+        <div th:each="feedback : ${feedbacks}" class="posts">
+            <div class="top-section">
+                <p class="name" th:text="${feedback.feedbackFor}"></p>
+                <p class="date" th:text="${#temporals.format(feedback.createdAt, 'dd MMM yyyy')}"></p>
+                <p class="positive" th:if="${feedback.isPositive}">Positive</p>
+                <p class="negative" th:if="${!feedback.isPositive}">Negative</p>
+                <form th:action="@{'/feedback/' + ${feedback.feedbackId}} + '/delete'" method="post">
+                    <button type="submit" th:if="${admin}" class="delete" onclick="return confirm('Delete?')">Delete</button>
+                </form>
+
+            </div>
+            <div class="middle-section">
+                <p class="title" th:text="${feedback.title}"></p>
+                <p class="message" th:text="${feedback.message}"></p>
+            </div>
+            <div class="bottom-section">
+                <a th:href="@{'/feedback/' + ${feedback.feedbackId}}">See Full Reviews</a>
+            </div>
+        </div>
+                            <!--Pagination Section-->
+        <div id="pagination" th:if="${searchQuery == null}">
+            <a th:if="${currentPage} > 0 " th:href="@{'/home?page=' + ${currentPage - 1}}">Previous</a>
+            <span th:text="'Page' + ${currentPage + 1} + ' of ' + ${totalPages}"></span>
+            <a th:if="${currentPage + 1} < ${totalPages}" th:href="@{'/home?page=' + ${currentPage + 1}}">Next</a>
+        </div>
+
+    </div>
+    <div th:replace="fragments/footer.html :: footer"></div>
+
+
+    <!--JS file-->
+    <script th:src="@{/js/navbar.js}"></script>
+</body>
+</html>

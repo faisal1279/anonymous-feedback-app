@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <link rel="stylesheet" th:href="@{/css/footer.css}">
+    <link rel="stylesheet" th:href="@{/css/feedback-page.css}">
+
+    <title>Feedback Page</title>
+</head>
+<body>
+                        <!--Navbar-->
+    <div th:replace="fragments/navbar.html :: navbar"></div>
+                        <!--Main Container-->
+    <div class="container main-container">
+        <p class="notice">Anonymous feedback - responses and unverified and meant only for constructive sharing.</p>
+<!--        Notice Section-->
+        <!--Post Section-->
+        <div class="post">
+            <div class="top-section">
+                <p class="name" th:text="${feedback.feedbackFor}"></p>
+                <p class="date" th:text="${#temporals.format(feedback.createdAt, 'dd MMM yyyy')}"></p>
+                <p class="positive" th:if="${feedback.isPositive}">Positive</p>
+                <p class="negative" th:if="${!feedback.isPositive}">Negative</p>
+            </div>
+            <div class="middle-section">
+                <p class="title" th:text="${feedback.title}"></p>
+                <p class="message" th:text="${feedback.message}"></p>
+            </div>
+        </div>
+    </div>
+    <div th:replace="fragments/footer.html :: footer"></div>
+            <!--JS file-->
+    <script th:src="@{/js/navbar.js}"></script>
+
+</body>
+</html>

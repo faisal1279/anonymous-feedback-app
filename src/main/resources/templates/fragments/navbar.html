@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="en">
+
+<body>
+<!--    <nav th:fragment="navbar">-->
+<!--        <div class="app-name">-->
+<!--            <a th:href="@{/}">TrueVoice</a>-->
+<!--        </div>-->
+<!--    -->
+<!--        <div class="menu">-->
+<!--            <a th:href="@{/home}">Home</a>-->
+<!--    -->
+<!--            &lt;!&ndash; Show only when NOT logged in &ndash;&gt;-->
+<!--            <a th:href="@{/login}" sec:authorize="!isAuthenticated()">Login</a>-->
+<!--    -->
+<!--            <a th:href="@{/feedback}" sec:authorize="isAuthenticated()">Feedback</a>-->
+<!--    -->
+<!--            <a th:href="@{/user-dashboard}" sec:authorize="hasRole('USER')">DashBoard</a>-->
+<!--    -->
+<!--            &lt;!&ndash; Show only when logged in &ndash;&gt;-->
+<!--            <a th:href="@{/logout}" sec:authorize="isAuthenticated()">Logout</a>-->
+<!--        </div>-->
+<!--    </nav>-->
+<nav th:fragment="navbar">
+    <div class="app-name">
+        <a th:href="@{/}">TrueVoice</a>
+    </div>
+
+    <!-- Toggle Button -->
+    <div class="menu-toggle" onclick="toggleMenu()">
+        ☰
+    </div>
+
+    <div class="menu" id="menu">
+        <a th:href="@{/home}">Home</a>
+
+        <a th:href="@{/login}" sec:authorize="!isAuthenticated()">Login</a>
+
+        <a th:href="@{/feedback}" sec:authorize="isAuthenticated()">Feedback</a>
+
+        <a th:href="@{/user-dashboard}" sec:authorize="hasRole('USER')">Dashboard</a>
+
+        <a th:href="@{/logout}" sec:authorize="isAuthenticated()">Logout</a>
+    </div>
+</nav>
+
+</body>
+</html>
+

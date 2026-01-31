@@ -1,0 +1,67 @@
+nav{
+    background-color: #fb5200;
+    color: #fff;
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1000;
+}
+
+nav a{
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+nav a:hover{
+    color: #508350;
+}
+
+.app-name{
+    font-weight: bold;
+    font-size: 20px;
+}
+
+/* DESKTOP MENU */
+.menu{
+    display: flex;
+    gap: 20px;
+}
+
+/* BURGER ICON */
+.menu-toggle{
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* ======================
+   MOBILE SIDEBAR
+====================== */
+@media (max-width: 768px){
+
+    .menu{
+        position: fixed;
+        top: 70px;
+        left: -270px;              /* hidden */
+        height: 100vh;             /* full height */
+        width: 260px;
+        background-color: #fb5200;
+        flex-direction: column;
+        padding: 80px 20px;
+        gap: 20px;
+        transition: left 0.3s ease-in-out;
+        /*box-shadow: 2px 0 10px rgba(0,0,0,0.3);*/
+    }
+
+    .menu.show{
+        left: 0;                  /* slide in */
+    }
+
+    .menu-toggle{
+        display: block;
+    }
+}

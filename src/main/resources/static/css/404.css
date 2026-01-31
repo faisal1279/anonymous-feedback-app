@@ -1,0 +1,40 @@
+.main-container{
+    min-height:calc(100vh - 140px);
+}
+.container-error {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Heading */
+.container-error h1 {
+    font-size: 4rem;
+    color: #ff5722;
+    margin-bottom: 10px;
+}
+
+/* Message */
+.container-error p {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+/* Home link */
+.container-error a {
+    display: inline-block;
+    text-decoration: none;
+    padding: 10px 20px;
+    background-color: #ff5722;
+    color: white;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.container-error a:hover {
+    background-color: #e64a19;
+}
